@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>7.2 Masteng | Website Kelas Kece</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: radial-gradient(circle at 20% 30%, #0a0f1f, #03050b);
+            color: #f0f0f0;
+            scroll-behavior: smooth;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.6;
+            animation: twinkle 3s infinite alternate;
+        }
+        @keyframes twinkle {
+            0% { opacity: 0.2; transform: scale(1);}
+            100% { opacity: 1; transform: scale(1.2);}
+        }
+
+        .neon-line {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, cyan, magenta, transparent);
+            animation: slideNeon 8s linear infinite;
+            z-index: 1;
+        }
+        @keyframes slideNeon {
+            0% { transform: translateX(-100%);}
+            100% { transform: translateX(100%);}
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #0ff;
+            border-radius: 10px;
+            box-shadow: 0 0 5px cyan;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #aaffff, #0ff, #ff44cc);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: fadeInUp 1s ease;
+            text-shadow: 0 0 15px rgba(0,255,255,0.3);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-top: 1rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s 0.2s both;
+            text-shadow: 0 0 8px rgba(0,255,255,0.5);
+        }
+
+        .btn-group {
+            margin-top: 2rem;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.3s;
+            display: inline-block;
+            animation: fadeInUp 1s 0.4s both;
+            backdrop-filter: blur(5px);
+        }
+
+        .btn-primary {
+            background: linear-gradient(95deg, #0ff, #0a6);
+            color: #000;
+            box-shadow: 0 0 12px cyan;
+            font-weight: bold;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 25px cyan;
+        }
+
+        .btn-outline {
+            border: 2px solid #0ff;
+            color: #0ff;
+            background: transparent;
+            box-shadow: 0 0 5px cyan;
+        }
+
+        .btn-outline:hover {
+            background: #0ff;
+            color: #000;
+            box-shadow: 0 0 20px cyan;
+        }
+
+        .section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+            color: #0ff;
+            text-shadow: 0 0 5px cyan;
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #0ff, #ff44cc);
+            margin: 12px auto 0;
+            border-radius: 5px;
+            box-shadow: 0 0 8px cyan;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .card {
+            background: rgba(10, 20, 40, 0.6);
+            backdrop-filter: blur(12px);
+            border-radius: 28px;
+            overflow: hidden;
+            transition: 0.3s;
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: #0ff;
+            box-shadow: 0 0 25px rgba(0,255,255,0.4);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 18px;
+        }
+
+        .card-content h3 {
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+            color: #0ff;
+        }
+
+        .quotes-slider {
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(12px);
+            border-radius: 48px;
+            padding: 40px 30px;
+            margin: 40px 0;
+            text-align: center;
+            border: 1px solid cyan;
+            box-shadow: 0 0 20px rgba(0,255,255,0.2);
+        }
+
+        .quote-text {
+            font-size: 1.5rem;
+            font-style: italic;
+            font-weight: 500;
+            margin-bottom: 20px;
+            color: #eef;
+        }
+
+        .quote-author {
+            font-size: 1rem;
+            color: #0ff;
+        }
+
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: 20px;
+            background: rgba(0, 20, 40, 0.6);
+            backdrop-filter: blur(8px);
+            border-radius: 30px;
+            padding: 20px;
+            border-left: 4px solid #0ff;
+            transition: 0.2s;
+        }
+        .timeline-item:hover {
+            transform: translateX(8px);
+            border-left-color: #ff44cc;
+        }
+
+        .timeline-year {
+            font-size: 2rem;
+            font-weight: 800;
+            min-width: 100px;
+            color: #0ff;
+            text-shadow: 0 0 3px cyan;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 30px;
+            border-top: 1px solid rgba(0,255,255,0.3);
+            margin-top: 40px;
+            font-size: 0.8rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .music-player {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(12px);
+            border-radius: 50px;
+            padding: 10px 18px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 999;
+            border: 1px solid cyan;
+            box-shadow: 0 0 15px cyan;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .music-player:hover {
+            background: #0ff20;
+            border-color: #0ff;
+            box-shadow: 0 0 25px cyan;
+        }
+        .music-player .icon {
+            font-size: 24px;
+        }
+        .music-player .info {
+            font-size: 12px;
+            line-height: 1.3;
+        }
+        .music-player .info .title {
+            font-weight: 600;
+            color: #0ff;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 700px) {
+            .hero h1 { font-size: 2.5rem; }
+            .section-title { font-size: 2rem; }
+            .timeline-item { flex-direction: column; }
+            .music-player .info { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="stars" id="starsContainer"></div>
+    <div class="neon-line"></div>
+
+    <div class="hero">
+        <h1>🤙 Selamat Datang Di Website 7.2 ✨</h1>
+        <p>7B Masteng || Akan Menjadi Angkatan 2028</p>
+        <div class="btn-group">
+            <a href="#gallery" class="btn btn-primary">📸 Gallery 7.2(7B)</a>
+            <a href="#pesan" class="btn btn-outline">💬 Kirim Pesan </a>
+        </div>
+    </div>
+
+    <div class="section" id="gallery">
+        <h2 class="section-title">📷 Gallery 7.2</h2>
+        <div class="gallery" id="galleryGrid"></div>
+    </div>
+
+    <div class="section">
+        <h2 class="section-title">🎤 Kata Mereka</h2>
+        <div class="quotes-slider">
+            <div class="quote-text" id="quoteText">"Kelas ini bukan sekadar ruang, tapi keluarga."</div>
+            <div class="quote-author" id="quoteAuthor">— Wali Kelas</div>
+            <button style="margin-top:20px; background:#0ff; border:none; padding:8px 18px; border-radius:40px; cursor:pointer; font-weight:bold;" id="nextQuote">Kenangan Lainnya →</button>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2 class="section-title">⏳ Perjalanan Kita</h2>
+        <div class="timeline">
+            <div class="timeline-item"><div class="timeline-year">2025</div><div>Pertama kali bertemu di masa MPLS, masih malu-malu, tapi langsung kompak.</div></div>
+            <div class="timeline-item"><div class="timeline-year">2026</div><div>Udah mulai berkenalan dan sudah pada tau nama nya</div></div>
+            <div class="timeline-item"><div class="timeline-year">2027</div><div>Nyusul....</div></div>
+            <div class="timeline-item"><div class="timeline-year">2028</div><div>Nyusul....</div></div>
+        </div>
+    </div>
+
+    <div class="section" id="pesan">
+        <h2 class="section-title">💌 Kasih Pesan Untuk kelas 7.2</h2>
+        <div style="background: rgba(0,0,0,0.5); backdrop-filter: blur(12px); border-radius: 48px; padding: 30px; text-align: center; border:1px solid cyan;">
+            <p style="font-size:1.2rem; margin-bottom:20px;">Tulis kesanmu, nanti akan di baca dengan murid-murid 7.2</p>
+            <input type="text" id="namaPesan" placeholder="Nama kamu" style="padding:12px; border-radius:60px; border:none; width:70%; margin:8px; background:#1e2a3a; color:white; border:1px solid cyan;">
+            <textarea id="isiPesan" rows="3" placeholder="Tulis pesan Buat kelas 7.2..." style="width:70%; padding:12px; border-radius:28px; border:none; background:#1e2a3a; color:white; border:1px solid cyan;"></textarea>
+            <button id="kirimPesan" class="btn btn-primary" style="display:block; margin:20px auto;">Kirim Pesan 💌</button>
+            <div id="daftarPesan" style="margin-top:30px; text-align:left; max-height:300px; overflow-y:auto;"></div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>✨ 7B Masteng - Website Kebanggaan Kelas ✨</p>
+        <p style="margin-top:8px;">#7BMasteng #Angkatan2028</p>
+    </footer>
+
+    <div class="music-player" id="musicPlayer">
+        <div class="icon" id="playPauseIcon">🎵</div>
+        <div class="info">
+            <div class="title">Lagu 7.2</div>
+            <div id="musicStatus" style="font-size:10px;">Klik untuk putar</div>
+        </div>
+    </div>
+    <audio id="bgMusic" loop preload="auto">
+        <source src="https://files.catbox.moe/w52fv7.mp4" type="audio/mpeg">
+    </audio>
+
+    <script>
+        function createStars() {
+            const starsContainer = document.getElementById('starsContainer');
+            for (let i = 0; i < 150; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                const size = Math.random() * 2 + 1;
+                star.style.width = size + 'px';
+                star.style.height = size + 'px';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 5 + 's';
+                star.style.animationDuration = Math.random() * 3 + 2 + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+        createStars();
+
+        const galleryData = [
+            { img: "https://files.catbox.moe/kb4oxj.jpg", title: "Fotbar Guru Ultah✨", desc: "Kenangan Terindah✨"},
+            { img: "https://files.catbox.moe/y1qid8.jpg", title: "Fotbar versi cowo🤙", desc: "Ada cowo kelas sebelah juga" },
+            { img: "https://files.catbox.moe/02153i.jpg", title: "Fotbar versi cewe!", desc: "Belum semua murid cewenya" },
+            { img: "https://files.catbox.moe/mlb132.jpg", title: "Fotbar versi cowo part2", desc: "Belum semua murid cowo" },
+            { img: "https://files.catbox.moe/70vesm.jpg", title: "Fotbar versi cewe part2", desc: "Belum semua murid cewenya" },
+            { img: "https://files.catbox.moe/1wv994.jpg", title: "Fotbar cewe+cowo", desc: "Foto pas lomba ngedekor" }
+        ];
+
+        function renderGallery() {
+            const container = document.getElementById('galleryGrid');
+            if (!container) return;
+            container.innerHTML = '';
+            galleryData.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `<img class="card-img" src="${item.img}" alt="${item.title}" loading="lazy"><div class="card-content"><h3>${item.title}</h3><p>${item.desc}</p></div>`;
+                container.appendChild(card);
+            });
+        }
+
+        const quotes = [
+            { text: "Kelas paling solid, susah senang bareng.", author: "— Ketua Kelas" },
+            { text: "Kalau rindu, lihat aja grup WA. Kita tetap satu.", author: "— Sekretaris" },
+            { text: "Bukan cuma teman, tapi saudara seperjuangan.", author: "— Alumni" },
+            { text: "Terima kasih untuk semua tawa dan tangis.", author: "— Wali Kelas" },
+            { text: "Sampai jumpa di puncak kesuksesan, kawan.", author: "— Seluruh Murid" }
+        ];
+        let quoteIndex = 0;
+        function updateQuote() {
+            document.getElementById('quoteText').innerText = `"${quotes[quoteIndex].text}"`;
+            document.getElementById('quoteAuthor').innerHTML = quotes[quoteIndex].author;
+            quoteIndex = (quoteIndex + 1) % quotes.length;
+        }
+        document.getElementById('nextQuote')?.addEventListener('click', updateQuote);
+
+        let messages = JSON.parse(localStorage.getItem('kenanganPesan')) || [];
+        function displayMessages() {
+            const container = document.getElementById('daftarPesan');
+            if (!container) return;
+            container.innerHTML = '';
+            if (messages.length === 0) {
+                container.innerHTML = '<p style="text-align:center; opacity:0.7;">Belum ada pesan. Jadilah yang pertama 💫</p>';
+                return;
+            }
+            messages.slice().reverse().forEach(msg => {
+                const div = document.createElement('div');
+                div.style.background = 'rgba(0, 255, 255, 0.1)';
+                div.style.borderRadius = '24px';
+                div.style.padding = '12px';
+                div.style.marginBottom = '12px';
+                div.style.border = '1px solid cyan';
+                div.innerHTML = `<strong>${msg.nama}</strong><p style="margin-top:5px;">${msg.pesan}</p><small style="opacity:0.6;">${msg.waktu}</small>`;
+                container.appendChild(div);
+            });
+        }
+
+        document.getElementById('kirimPesan')?.addEventListener('click', () => {
+            const nama = document.getElementById('namaPesan').value.trim();
+            const pesan = document.getElementById('isiPesan').value.trim();
+            if (!nama || !pesan) {
+                alert('Pesan nye mane astaga masih muda udh pikun');
+                return;
+            }
+            const waktu = new Date().toLocaleString('id-ID');
+            messages.push({ nama, pesan, waktu });
+            localStorage.setItem('kenanganPesan', JSON.stringify(messages));
+            displayMessages();
+            document.getElementById('namaPesan').value = '';
+            document.getElementById('isiPesan').value = '';
+            alert('Pesan buat kelas 7.2 tersimpan!🤙');
+        });
+
+        const audio = document.getElementById('bgMusic');
+        const playPauseIcon = document.getElementById('playPauseIcon');
+        const musicStatus = document.getElementById('musicStatus');
+        let isPlaying = false;
+        function togglePlay() {
+            if (isPlaying) {
+                audio.pause();
+                playPauseIcon.innerText = '🎵';
+                musicStatus.innerText = 'Klik untuk putar';
+            } else {
+                audio.play().catch(e => console.log("Autoplay diblokir"));
+                playPauseIcon.innerText = '⏸️';
+                musicStatus.innerText = 'Sedang diputar';
+            }
+            isPlaying = !isPlaying;
+        }
+        document.getElementById('musicPlayer').addEventListener('click', togglePlay);
+        audio.addEventListener('play', () => {
+            isPlaying = true;
+            playPauseIcon.innerText = '⏸️';
+            musicStatus.innerText = 'Sedang diputar';
+        });
+        audio.addEventListener('pause', () => {
+            isPlaying = false;
+            playPauseIcon.innerText = '🎵';
+            musicStatus.innerText = 'Klik untuk putar';
+        });
+
+        renderGallery();
+        displayMessages();
+    </script>
+</body>
+</html>
